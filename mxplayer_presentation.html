@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MXPlayer - Android Media Experience & UX Wireframe Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0A0C10;
+      --card-bg: rgba(22, 27, 38, 0.9);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent-cyan: #00E5FF;
+      --accent-blue: #2563EB;
+      --accent-purple: #8B5CF6;
+      --accent-pink: #EC4899;
+      --accent-gold: #F59E0B;
+      --accent-green: #10B981;
+      --accent-red: #EF4444;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --glass-bg: rgba(18, 22, 31, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .deck-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+                  radial-gradient(circle at 20% 80%, rgba(0, 229, 255, 0.14) 0%, transparent 45%),
+                  #0A0C10;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 32px;
+      background: rgba(10, 12, 16, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span.highlight {
+      color: var(--accent-cyan);
+    }
+
+    .badge {
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      font-weight: 600;
+    }
+
+    .slide-select-container {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    select.slide-select {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Viewport */
+    .slide-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 36px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      max-width: 1320px;
+      height: 100%;
+      max-height: 740px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.98);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 28px 36px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide-header {
+      margin-bottom: 20px;
+    }
+
+    .slide-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FFFFFF 0%, #D1D5DB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .slide-subtitle {
+      font-size: 1rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      background: rgba(0, 229, 255, 0.05);
+      border-color: rgba(0, 229, 255, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #FFF;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Comparison Table */
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table.comp-table th, table.comp-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 0.9rem;
+    }
+
+    table.comp-table th {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    table.comp-table tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .status-check { color: var(--accent-green); font-weight: bold; }
+    .status-cross { color: var(--accent-red); font-weight: bold; }
+
+    /* Code Box */
+    .code-box {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(10, 12, 16, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.85rem;
+      color: #A7F3D0;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Visualizer Interactive Layout */
+    .visualizer-container {
+      display: flex;
+      gap: 20px;
+      height: 580px;
+      width: 100%;
+    }
+
+    .screen-selector-sidebar {
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .screen-btn {
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .screen-btn.active, .screen-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .screen-btn .num-pill {
+      background: rgba(255,255,255,0.15);
+      color: inherit;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .screen-preview-area {
+      flex: 1;
+      background: #000;
+      border-radius: 20px;
+      border: 3px solid #2A2F3D;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Bottom Control Bar */
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 32px;
+      background: rgba(10, 12, 16, 0.85);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .nav-btns { display: flex; gap: 12px; }
+
+    .btn {
+      padding: 8px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, #00B0FF 100%);
+      color: #000;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 229, 255, 0.25);
+    }
+
+    .progress-bar-container {
+      flex: 1;
+      max-width: 400px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      margin: 0 24px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      width: 5%;
+      transition: width 0.3s ease;
+    }
+
+    .slide-counter {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Screen Wireframe Visual Styles */
+    .app-screen-mockup {
+      width: 100%;
+      height: 100%;
+      background: #121212;
+      color: #FFF;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .app-header {
+      background: #1E1E1E;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2A2A2A;
+    }
+
+    .app-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .app-title span.blue { color: #00E5FF; }
+
+    .app-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .app-footer-nav {
+      background: #1E1E1E;
+      border-top: 1px solid #2A2A2A;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.72rem;
+      color: #888;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: #00E5FF;
+      font-weight: bold;
+    }
+
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 260px;
+      margin: 10px auto;
+    }
+
+    .numpad-btn {
+      background: #1E1E1E;
+      border: 1px solid #333;
+      color: #FFF;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .numpad-btn:hover { background: #00E5FF; color: #000; }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #00E5FF;
+    }
+
+    .pin-dot.filled { background: #00E5FF; }
+
+    .drawer-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+    }
+
+    .drawer-content {
+      width: 260px;
+      background: #1E1E1E;
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck-container">
+  <!-- Top Navigation Bar -->
+  <div class="top-bar">
+    <div class="brand">
+      <span>MX</span><span class="highlight">PLAYER</span>
+      <span class="badge">UX Wireframes & Android Media Architecture</span>
+    </div>
+    <div class="slide-select-container">
+      <select id="slideSelect" class="slide-select" onchange="jumpToSlide(this.value)">
+        <!-- Options populated dynamically -->
+      </select>
+      <button class="btn" onclick="toggleFullscreen()"> Fullscreen</button>
+    </div>
+  </div>
+
+  <!-- Slide Viewport -->
+  <div class="slide-viewport">
+
+    <!-- Slide 1: Cover -->
+    <div class="slide active" id="slide-1">
+      <div class="slide-header">
+        <span class="slide-subtitle">ANDROID MEDIA PLATFORM PRESENTATION</span>
+        <h1 class="slide-title" style="font-size: 3rem;">MXPlayer: Modern Media Player & UI Suite</h1>
+      </div>
+      <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 24px; max-width: 850px;">
+        Comprehensive high-performance video player, guest/user authorization model, private video PIN protection, and AndroidX Media3 ExoPlayer integration.
+      </p>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="card-icon">📱</div>
+          <div class="card-title">12 UI Wireframe Screens</div>
+          <div class="card-desc">Complete authentication, private video PIN protection, downloads manager, and side navigation drawer.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">AndroidX Media3 ExoPlayer</div>
+          <div class="card-desc">Hardware-accelerated 4K/8K playback, HLS (.m3u8), gesture volume/brightness overlay HUD.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon">🎨</div>
+          <div class="card-title">Jetpack Compose & Kotlin</div>
+          <div class="card-desc">100% native Android Kotlin MVVM architecture with StateFlow, Material 3, and zero memory leaks.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Table of Contents -->
+    <div class="slide" id="slide-2">
+      <div class="slide-header">
+        <span class="slide-subtitle">AGENDA</span>
+        <h2 class="slide-title">Table of Contents</h2>
+      </div>
+      <div class="grid-2">
+        <ul style="list-style: none; line-height: 2.1; font-size: 1rem; color: var(--text-main);">
+          <li>1. Project Introduction & Architectural Vision</li>
+          <li>2. Complete 12-Screen UI Wireframe Specification</li>
+          <li>3. Guest vs Logged-In Security & Permissions Model</li>
+          <li>4. Private Video PIN Lock & Reset Pipeline</li>
+          <li>5. Android System Architecture (MVVM + StateFlow)</li>
+          <li>6. AndroidX Media3 ExoPlayer Engine</li>
+          <li>7. Local Storage Scanning & MediaStore Query</li>
+        </ul>
+        <ul style="list-style: none; line-height: 2.1; font-size: 1rem; color: var(--text-main);">
+          <li>8. HLS Network Stream Launcher (.m3u8)</li>
+          <li>9. Performance & Memory Optimization</li>
+          <li>10. Competitive Benchmark: MXPlayer vs VLC & Kodi</li>
+          <li>11. Interactive 12-Screen UI Visualizer</li>
+          <li>12. Developer Setup & Verified Gradle Build Status</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 3: 12 Screen Overview -->
+    <div class="slide" id="slide-3">
+      <div class="slide-header">
+        <span class="slide-subtitle">UX SPECIFICATION</span>
+        <h2 class="slide-title">12 UI Wireframe Screens Breakdown</h2>
+      </div>
+      <div class="grid-4">
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-cyan);">1. Home Screen</div>
+          <div class="card-desc">Continue Watching carousel, 2x2 Categories grid (Internal, Private, Downloads, Playlists), Quick Access.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-cyan);">2. Auth Flow</div>
+          <div class="card-desc">Welcome screen, Login form with password toggle, Register form, Social Google/Facebook authentication.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-cyan);">3. Guest Access</div>
+          <div class="card-desc">Internal videos grid access only, locked bottom banner prompting login for expanded access.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-cyan);">4. Side Navigation Drawer</div>
+          <div class="card-desc">Profile header "Khadeer Baba", email, storage bar 100GB/128GB (82%), unlocked feature navigation.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-purple);">5. Private Videos PIN</div>
+          <div class="card-desc">Lock badge, 4-digit PIN indicator dots, custom 3x4 Numpad, and Forgot PIN option.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-purple);">6. PIN Setup & Reset</div>
+          <div class="card-desc">Set PIN, Confirm PIN, and Forgot PIN email reset link dispatch screen.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-purple);">7. Feature Comparison</div>
+          <div class="card-desc">Side-by-side comparison table between Guest Users and Logged In Users.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-purple);">8. Videos List</div>
+          <div class="card-desc">All, Recent, Largest filter chips with metadata cards and Floating Action Play Button.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-pink);">9. Search & Folders</div>
+          <div class="card-desc">Recent Searches pills and folder shortcuts (Camera, Downloads, Instagram, WhatsApp).</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-pink);">10. Downloads Manager</div>
+          <div class="card-desc">Downloading tab with live progress bars % and Completed tab with checkmarks.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-pink);">11. Gesture Overlay HUD</div>
+          <div class="card-desc">Vertical swiping for brightness & volume + double tap 10s seek scrubbing.</div>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-pink);">12. Profile Screen</div>
+          <div class="card-desc">Khadeer Baba profile, Premium badge, 100GB/128GB storage indicator, settings options.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Guest vs Logged In Comparison -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header">
+        <span class="slide-subtitle">SECURITY & ACCESS CONTROL</span>
+        <h2 class="slide-title">Guest vs Logged In Feature Matrix</h2>
+      </div>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Feature Component</th>
+            <th>Guest User (Limited Access)</th>
+            <th>Logged In User (Full Access)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Internal Videos Access</td>
+            <td><span class="status-check">✓ Granted</span></td>
+            <td><span class="status-check">✓ Granted</span></td>
+          </tr>
+          <tr>
+            <td>Private Videos (PIN Protected)</td>
+            <td><span class="status-cross">✗ Locked (Requires Login)</span></td>
+            <td><span class="status-check">✓ Granted (PIN Required)</span></td>
+          </tr>
+          <tr>
+            <td>Downloads Manager & Offline Caching</td>
+            <td><span class="status-cross">✗ Locked</span></td>
+            <td><span class="status-check">✓ Granted</span></td>
+          </tr>
+          <tr>
+            <td>Custom Playlists Creation</td>
+            <td><span class="status-cross">✗ Locked</span></td>
+            <td><span class="status-check">✓ Granted</span></td>
+          </tr>
+          <tr>
+            <td>Watch History Sync</td>
+            <td><span class="status-cross">✗ Locked</span></td>
+            <td><span class="status-check">✓ Granted</span></td>
+          </tr>
+          <tr>
+            <td>Favorite Videos Bookmarking</td>
+            <td><span class="status-cross">✗ Locked</span></td>
+            <td><span class="status-check">✓ Granted</span></td>
+          </tr>
+          <tr>
+            <td>Local Files System Scanning</td>
+            <td><span class="status-check">✓ Granted</span></td>
+            <td><span class="status-check">✓ Granted</span></td>
+          </tr>
+          <tr>
+            <td>App Settings & Customization</td>
+            <td><span class="status-check">✓ Granted</span></td>
+            <td><span class="status-check">✓ Granted</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Slide 5: System Architecture -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header">
+        <span class="slide-subtitle">TECHNICAL ARCHITECTURE</span>
+        <h2 class="slide-title">MVVM Layering & Data Flow</h2>
+      </div>
+      <div class="code-box">
++-----------------------------------------------------------------------------------+
+|                              Jetpack Compose UI Layer                             |
+|  HomeScreen | LoginScreen | PrivateVideosScreen | DownloadsScreen | ProfileScreen |
++-----------------------------------------------------------------------------------+
+                                          |
+                                          v  (StateFlow / Unidirectional Flow)
++-----------------------------------------------------------------------------------+
+|                                 PlayerViewModel                                   |
+|   - Exposes StateFlow&lt;PlayerUiState&gt;   - Manages ExoPlayer instance lifecycle      |
+|   - Handles AuthPreferences & PIN      - Coordinates MediaRepository IO queries   |
++-----------------------------------------------------------------------------------+
+                       /                                           \
+                      v                                             v
++------------------------------------------+    +-----------------------------------+
+|      AndroidX Media3 ExoPlayer Engine    |    |   Auth & Playback Preferences     |
+|  - ProgressiveMediaSource (MP4, MKV)     |    |  - SharedPreferences PIN storage   |
+|  - HlsMediaSource (.m3u8 adaptive stream)|    |  - Storage Meter: 100GB / 128GB   |
++------------------------------------------+    +-----------------------------------+
+      </div>
+    </div>
+
+    <!-- Slide 6: Format & Codec Compatibility -->
+    <div class="slide" id="slide-6">
+      <div class="slide-header">
+        <span class="slide-subtitle">FORMAT COMPATIBILITY</span>
+        <h2 class="slide-title">Universal Decoder & Streaming Matrix</h2>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-cyan);">Video Demuxers</div>
+          <ul style="list-style: none; line-height: 1.8; color: var(--text-muted);">
+            <li>• MP4 (MPEG-4 Part 14)</li>
+            <li>• MKV (Matroska Container)</li>
+            <li>• TS (Transport Stream)</li>
+            <li>• WebM & AVI Files</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-purple);">Audio Codecs</div>
+          <ul style="list-style: none; line-height: 1.8; color: var(--text-muted);">
+            <li>• AAC (Advanced Audio Coding)</li>
+            <li>• MP3 & Opus Codecs</li>
+            <li>• FLAC Lossless Audio</li>
+            <li>• PCM Audio Tracks</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-pink);">Network & Subtitles</div>
+          <ul style="list-style: none; line-height: 1.8; color: var(--text-muted);">
+            <li>• HLS Adaptive Bitrate (.m3u8)</li>
+            <li>• HTTP Progressive Streams</li>
+            <li>• SubRip Subtitles (.srt)</li>
+            <li>• WebVTT Subtitle Support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: Competitive Benchmark -->
+    <div class="slide" id="slide-7">
+      <div class="slide-header">
+        <span class="slide-subtitle">BENCHMARK</span>
+        <h2 class="slide-title">MXPlayer vs Industry Players</h2>
+      </div>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>MXPlayer (com.example.mxplayer)</th>
+            <th>VLC Media Player</th>
+            <th>Kodi Media Center</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>UI Framework</td>
+            <td><strong>Jetpack Compose (Material 3)</strong></td>
+            <td>XML Views / Custom C++</td>
+            <td>Custom Skin Engine</td>
+          </tr>
+          <tr>
+            <td>Media Engine</td>
+            <td><strong>AndroidX Media3 ExoPlayer</strong></td>
+            <td>libvlc Core Engine</td>
+            <td>Kodi Player Pipeline</td>
+          </tr>
+          <tr>
+            <td>Private PIN Folder</td>
+            <td><strong>Native 4-Digit PIN Lock</strong></td>
+            <td>None (Third-party app lock)</td>
+            <td>Passcode Profiles</td>
+          </tr>
+          <tr>
+            <td>Guest Access Mode</td>
+            <td><strong>Built-in Guest Restrictions</strong></td>
+            <td>None</td>
+            <td>Kodi Master Lock</td>
+          </tr>
+          <tr>
+            <td>Target SDK</td>
+            <td><strong>Android 15 (API 36, Min 24)</strong></td>
+            <td>Android 14 (API 34)</td>
+            <td>Android 13 (API 33)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Slide 8: Interactive Visualizer Slide -->
+    <div class="slide" id="slide-8">
+      <div class="slide-header">
+        <span class="slide-subtitle">INTERACTIVE MOCKUP BROWSER</span>
+        <h2 class="slide-title">12-Screen App UI Visualizer</h2>
+      </div>
+      <div class="visualizer-container">
+        <div class="screen-selector-sidebar">
+          <button class="screen-btn active" onclick="showScreen('s1_home')">
+            <span class="num-pill">1</span> 1. Home Screen
+          </button>
+          <button class="screen-btn" onclick="showScreen('s2_auth')">
+            <span class="num-pill">2</span> 2. Auth Flow (Welcome/Login)
+          </button>
+          <button class="screen-btn" onclick="showScreen('s3_guest')">
+            <span class="num-pill">3</span> 3. Guest Access Mode
+          </button>
+          <button class="screen-btn" onclick="showScreen('s4_drawer')">
+            <span class="num-pill">4</span> 4. Side Navigation Drawer
+          </button>
+          <button class="screen-btn" onclick="showScreen('s5_private')">
+            <span class="num-pill">5</span> 5. Private Videos PIN Lock
+          </button>
+          <button class="screen-btn" onclick="showScreen('s6_pin_setup')">
+            <span class="num-pill">6</span> 6. PIN Setup & Reset
+          </button>
+          <button class="screen-btn" onclick="showScreen('s7_comparison')">
+            <span class="num-pill">7</span> 7. Guest vs Logged In Table
+          </button>
+          <button class="screen-btn" onclick="showScreen('s8_videos_list')">
+            <span class="num-pill">8</span> 8. Videos List Screen
+          </button>
+          <button class="screen-btn" onclick="showScreen('s9_search')">
+            <span class="num-pill">9</span> 9. Search & Browse Folders
+          </button>
+          <button class="screen-btn" onclick="showScreen('s10_downloads')">
+            <span class="num-pill">10</span> 10. Downloads Manager
+          </button>
+          <button class="screen-btn" onclick="showScreen('s11_gesture')">
+            <span class="num-pill">11</span> 11. Gesture Overlay HUD
+          </button>
+          <button class="screen-btn" onclick="showScreen('s12_profile')">
+            <span class="num-pill">12</span> 12. User Profile Screen
+          </button>
+        </div>
+        <div class="screen-preview-area" id="screenPreviewContainer">
+          <!-- Rendered Screen Content -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9: Verified Build Status -->
+    <div class="slide" id="slide-9">
+      <div class="slide-header">
+        <span class="slide-subtitle">VERIFICATION REPORT</span>
+        <h2 class="slide-title">Gradle Build Success & System Verification</h2>
+      </div>
+      <div class="code-box" style="color: #6EE7B7; margin-bottom: 20px;">
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:compileDebugSources UP-TO-DATE
+
+BUILD SUCCESSFUL in 57s
+7 actionable tasks: 1 executed, 6 up-to-date
+      </div>
+      <div class="grid-2">
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-green);">✅ Architecture Compliance</div>
+          <p class="card-desc">Minimum SDK set to API 24 (Android 7.0) and Target SDK 36 (Android 15+). Clean compile status in Gradle.</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-title" style="color: var(--accent-cyan);">📁 Source Repository</div>
+          <p class="card-desc" style="font-family: 'JetBrains Mono', monospace;">c:\Users\Dell\AndroidStudioProjects\MXPlayer</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 10: Conclusion -->
+    <div class="slide" id="slide-10">
+      <div class="slide-header">
+        <span class="slide-subtitle">SUMMARY</span>
+        <h2 class="slide-title">Thank You</h2>
+      </div>
+      <p style="font-size: 1.25rem; color: var(--text-main); margin-bottom: 24px;">
+        MXPlayer: Delivering Next-Generation Native Android Video Playback & Security.
+      </p>
+      <div class="feature-card" style="display: inline-block;">
+        <div class="card-title">Project Status</div>
+        <div class="card-desc" style="color: var(--accent-green); font-weight: 600;">
+          All 12 Wireframe Screens Implemented & Verified Build Clean.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Control Bar -->
+  <div class="bottom-bar">
+    <div class="nav-btns">
+      <button class="btn" onclick="prevSlide()"> Prev</button>
+      <button class="btn btn-primary" onclick="nextSlide()">Next </button>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="slide-counter" id="slideCounter">
+      Slide 1 / 10
+    </div>
+  </div>
+</div>
+
+<script>
+  const totalSlides = 10;
+  let currentSlide = 1;
+
+  const slideSelect = document.getElementById('slideSelect');
+  for (let i = 1; i <= totalSlides; i++) {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `Slide ${i}: ${getSlideTitle(i)}`;
+    slideSelect.appendChild(opt);
+  }
+
+  function getSlideTitle(index) {
+    const titles = [
+      "Title & Overview", "Table of Contents", "12 UI Wireframe Screens", "Guest vs Logged In Matrix",
+      "MVVM Stack & Architecture", "Format & Codec Matrix", "MXPlayer vs Competitors",
+      "Interactive 12-Screen UI Visualizer", "Gradle Build Verification", "Conclusion"
+    ];
+    return titles[index - 1] || `Slide ${index}`;
+  }
+
+  function updateSlideView() {
+    document.querySelectorAll('.slide').forEach((s, idx) => {
+      s.classList.toggle('active', idx + 1 === currentSlide);
+    });
+
+    document.getElementById('slideSelect').value = currentSlide;
+    document.getElementById('slideCounter').textContent = `Slide ${currentSlide} / ${totalSlides}`;
+    document.getElementById('progressFill').style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+    if (currentSlide === 8) {
+      showScreen('s1_home');
+    }
+  }
+
+  function nextSlide() {
+    if (currentSlide < totalSlides) {
+      currentSlide++;
+      updateSlideView();
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 1) {
+      currentSlide--;
+      updateSlideView();
+    }
+  }
+
+  function jumpToSlide(num) {
+    currentSlide = parseInt(num);
+    updateSlideView();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  function showScreen(screenId) {
+    const container = document.getElementById('screenPreviewContainer');
+    document.querySelectorAll('.screen-btn').forEach(btn => btn.classList.remove('active'));
+
+    // Highlight button
+    const activeBtn = Array.from(document.querySelectorAll('.screen-btn')).find(b => b.getAttribute('onclick').includes(screenId));
+    if (activeBtn) activeBtn.classList.add('active');
+
+    const screens = {
+      s1_home: `
+        <div class="app-screen-mockup">
+          <div class="app-header">
+            <div style="font-weight: 800; font-size: 1.1rem;">≡ <span style="color:#00E5FF;">MX</span> PLAYER</div>
+            <div style="display:flex; gap:12px;"><span>🔍</span><span>⚙️</span></div>
+          </div>
+          <div class="app-body">
+            <div style="font-weight: 700; font-size: 0.95rem;">Continue Watching <span style="color:#00E5FF; float:right; font-size:0.8rem;">See All</span></div>
+            <div style="display:flex; gap:8px; overflow-x:auto;">
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px; width:120px; flex-shrink:0;">
+                <div style="background:#333; height:50px; border-radius:6px; display:grid; place-items:center; color:#00E5FF;">▶ 07:12</div>
+                <div style="font-size:0.8rem; font-weight:600; margin-top:4px;">Excel Class #2</div>
+                <div style="font-size:0.7rem; color:#888;">July 29</div>
+              </div>
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px; width:120px; flex-shrink:0;">
+                <div style="background:#333; height:50px; border-radius:6px; display:grid; place-items:center; color:#00E5FF;">▶ 06:45</div>
+                <div style="font-size:0.8rem; font-weight:600; margin-top:4px;">Excel Class #1</div>
+                <div style="font-size:0.7rem; color:#888;">July 16</div>
+              </div>
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px; width:120px; flex-shrink:0;">
+                <div style="background:#333; height:50px; border-radius:6px; display:grid; place-items:center; color:#00E5FF;">▶ 04:30</div>
+                <div style="font-size:0.8rem; font-weight:600; margin-top:4px;">Technical Class</div>
+                <div style="font-size:0.7rem; color:#888;">June 28</div>
+              </div>
+            </div>
+
+            <div style="font-weight: 700; font-size: 0.95rem; margin-top:8px;">Categories</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div style="background:linear-gradient(135deg, #2563EB, #1D4ED8); padding:12px; border-radius:10px;">
+                <div style="font-size:1.2rem;">📷</div>
+                <div style="font-weight:700; font-size:0.9rem;">Internal Videos</div>
+                <div style="font-size:0.75rem; opacity:0.8;">24 Videos</div>
+              </div>
+              <div style="background:linear-gradient(135deg, #7C3AED, #6D28D9); padding:12px; border-radius:10px;">
+                <div style="font-size:1.2rem;">🔒</div>
+                <div style="font-weight:700; font-size:0.9rem;">Private Videos</div>
+                <div style="font-size:0.75rem; opacity:0.8;">12 Videos</div>
+              </div>
+              <div style="background:linear-gradient(135deg, #059669, #047857); padding:12px; border-radius:10px;">
+                <div style="font-size:1.2rem;">📥</div>
+                <div style="font-weight:700; font-size:0.9rem;">Downloads</div>
+                <div style="font-size:0.75rem; opacity:0.8;">16 Videos</div>
+              </div>
+              <div style="background:linear-gradient(135deg, #E11D48, #BE123C); padding:12px; border-radius:10px;">
+                <div style="font-size:1.2rem;">🎵</div>
+                <div style="font-weight:700; font-size:0.9rem;">Playlists</div>
+                <div style="font-size:0.75rem; opacity:0.8;">8 Playlists</div>
+              </div>
+            </div>
+
+            <div style="font-weight: 700; font-size: 0.95rem; margin-top:8px;">Quick Access</div>
+            <div style="display:flex; justify-content:space-around; background:#1E1E1E; padding:10px; border-radius:10px;">
+              <div style="text-align:center; font-size:0.75rem;">🕒<br/>Recent</div>
+              <div style="text-align:center; font-size:0.75rem;">⭐<br/>Favorites</div>
+              <div style="text-align:center; font-size:0.75rem;">⏰<br/>Watch Later</div>
+              <div style="text-align:center; font-size:0.75rem;">📁<br/>Local Files</div>
+            </div>
+          </div>
+          <div class="app-footer-nav">
+            <div class="nav-item active">🏠<br/>Home</div>
+            <div class="nav-item">📚<br/>Library</div>
+            <div class="nav-item">📥<br/>Downloads</div>
+            <div class="nav-item">👤<br/>Profile</div>
+          </div>
+        </div>
+      `,
+      s2_auth: `
+        <div class="app-screen-mockup">
+          <div class="app-header"><div style="font-weight: 800;">MX PLAYER</div></div>
+          <div class="app-body" style="justify-content:center; text-align:center; padding:20px;">
+            <div style="width:60px; height:60px; background:#00E5FF22; border-radius:50%; display:grid; place-items:center; margin:0 auto; color:#00E5FF; font-size:1.8rem; border:2px solid #00E5FF;">▶</div>
+            <div style="font-size:1.3rem; font-weight:800; margin-top:10px;">Welcome back</div>
+            <div style="font-size:0.8rem; color:#888; margin-bottom:16px;">Login to continue</div>
+
+            <input type="text" placeholder="Enter email or phone number" style="width:100%; padding:10px; background:#1E1E1E; border:1px solid #333; color:#FFF; border-radius:8px; margin-bottom:10px;">
+            <input type="password" placeholder="Enter password" style="width:100%; padding:10px; background:#1E1E1E; border:1px solid #333; color:#FFF; border-radius:8px; margin-bottom:8px;">
+            <div style="text-align:right; font-size:0.75rem; color:#00E5FF; margin-bottom:14px;">Forgot Password?</div>
+
+            <button style="width:100%; padding:12px; background:#00E5FF; color:#000; font-weight:800; border:none; border-radius:8px;">Login</button>
+            <div style="font-size:0.8rem; color:#666; margin:10px 0;">or</div>
+            <button style="width:100%; padding:10px; background:#1E1E1E; color:#FFF; border:1px solid #333; border-radius:8px; margin-bottom:6px;">🌐 Continue with Google</button>
+            <button style="width:100%; padding:10px; background:#1E1E1E; color:#FFF; border:1px solid #333; border-radius:8px;">📘 Continue with Facebook</button>
+          </div>
+        </div>
+      `,
+      s3_guest: `
+        <div class="app-screen-mockup">
+          <div class="app-header">
+            <div style="font-weight:800;">≡ <span style="color:#00E5FF;">MX</span> PLAYER</div>
+          </div>
+          <div class="app-body">
+            <div style="font-weight:700; font-size:1rem;">Internal Videos Only <span style="color:#00E5FF; float:right; font-size:0.8rem;">View All</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px;">
+                <div style="background:#333; height:60px; border-radius:6px; display:grid; place-items:center;">▶ 05:30</div>
+                <div style="font-size:0.8rem; font-weight:600; margin-top:4px;">Company Overview</div>
+              </div>
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px;">
+                <div style="background:#333; height:60px; border-radius:6px; display:grid; place-items:center;">▶ 07:12</div>
+                <div style="font-size:0.8rem; font-weight:600; margin-top:4px;">Training Video</div>
+              </div>
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px;">
+                <div style="background:#333; height:60px; border-radius:6px; display:grid; place-items:center;">▶ 04:45</div>
+                <div style="font-size:0.8rem; font-weight:600; margin-top:4px;">HR Policies</div>
+              </div>
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px;">
+                <div style="background:#333; height:60px; border-radius:6px; display:grid; place-items:center;">▶ 06:30</div>
+                <div style="font-size:0.8rem; font-weight:600; margin-top:4px;">Safety Guidelines</div>
+              </div>
+            </div>
+
+            <div style="background:rgba(0,229,255,0.1); border:1px solid #00E5FF; padding:12px; border-radius:10px; text-align:center; margin-top:auto;">
+              <div style="font-weight:700; color:#00E5FF; font-size:0.9rem;">🔒 Login to access more features</div>
+              <div style="font-size:0.75rem; color:#AAA; margin:4px 0 8px;">Login to unlock private videos, downloads, playlists and more.</div>
+              <button style="padding:6px 18px; background:#00E5FF; color:#000; font-weight:bold; border:none; border-radius:6px;">Login</button>
+            </div>
+          </div>
+        </div>
+      `,
+      s4_drawer: `
+        <div class="app-screen-mockup" style="position:relative;">
+          <div class="app-header"><div style="font-weight:800;">MX PLAYER</div></div>
+          <div class="app-body"><p>Background Screen</p></div>
+          <div class="drawer-overlay">
+            <div class="drawer-content">
+              <div style="display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid #333;">
+                <div style="width:40px; height:40px; background:#00E5FF; border-radius:50%; display:grid; place-items:center; color:#000; font-weight:bold;">KB</div>
+                <div>
+                  <div style="font-weight:700; font-size:0.95rem;">Khadeer Baba</div>
+                  <div style="font-size:0.72rem; color:#888;">khadeer.baba@company.com</div>
+                </div>
+              </div>
+              <div style="font-size:0.85rem; line-height:2.2;">
+                <div>📷 Internal Videos</div>
+                <div>📥 Downloads <span style="color:#10B981;">🔓</span></div>
+                <div>🎵 Playlists <span style="color:#10B981;">🔓</span></div>
+                <div>🔒 Private Videos <span style="color:#10B981;">🔓</span></div>
+                <div>🕒 Watch History</div>
+                <div>⭐ Favorites</div>
+                <div>📁 Local Files</div>
+                <div>⚙️ Settings</div>
+              </div>
+              <div style="margin-top:auto; padding-top:10px; border-top:1px solid #333; font-size:0.75rem; color:#888;">
+                Storage Used: 100 GB / 128 GB (82%)
+                <div style="width:100%; height:4px; background:#333; border-radius:2px; margin-top:4px; overflow:hidden;">
+                  <div style="width:82%; height:100%; background:#00E5FF;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `,
+      s5_private: `
+        <div class="app-screen-mockup">
+          <div class="app-header">
+            <div style="font-weight:700;">&lt; Private Videos</div>
+          </div>
+          <div class="app-body" style="text-align:center; justify-content:center;">
+            <div style="font-size:3rem; color:#00E5FF; margin-bottom:6px;">🔒</div>
+            <div style="font-size:1.1rem; font-weight:700;">Private Videos</div>
+            <div style="font-size:0.8rem; color:#888; margin-bottom:12px;">Enter PIN to access private videos</div>
+
+            <div class="pin-dots">
+              <div class="pin-dot filled"></div>
+              <div class="pin-dot filled"></div>
+              <div class="pin-dot"></div>
+              <div class="pin-dot"></div>
+            </div>
+
+            <div class="numpad-grid">
+              <div class="numpad-btn">1</div><div class="numpad-btn">2</div><div class="numpad-btn">3</div>
+              <div class="numpad-btn">4</div><div class="numpad-btn">5</div><div class="numpad-btn">6</div>
+              <div class="numpad-btn">7</div><div class="numpad-btn">8</div><div class="numpad-btn">9</div>
+              <div></div><div class="numpad-btn">0</div><div class="numpad-btn">⌫</div>
+            </div>
+
+            <div style="font-size:0.78rem; color:#00E5FF; margin-top:10px;">Forgot PIN?</div>
+          </div>
+        </div>
+      `,
+      s6_pin_setup: `
+        <div class="app-screen-mockup">
+          <div class="app-header"><div style="font-weight:700;">&lt; Set PIN / Forgot PIN</div></div>
+          <div class="app-body" style="padding:16px;">
+            <div style="background:#1E1E1E; padding:12px; border-radius:10px; margin-bottom:12px;">
+              <div style="font-weight:700; color:#00E5FF; font-size:0.9rem;">Set New 4-Digit PIN</div>
+              <div style="font-size:0.75rem; color:#888;">Create a secure passcode for your private videos.</div>
+            </div>
+            <div style="background:#1E1E1E; padding:12px; border-radius:10px;">
+              <div style="font-weight:700; color:#F59E0B; font-size:0.9rem; margin-bottom:6px;">Reset PIN via Email</div>
+              <input type="email" placeholder="Enter your email to reset PIN" style="width:100%; padding:8px; background:#222; border:1px solid #444; color:#FFF; border-radius:6px; margin-bottom:8px;">
+              <button style="width:100%; padding:8px; background:#00E5FF; color:#000; font-weight:bold; border:none; border-radius:6px;">Send Reset Link</button>
+            </div>
+          </div>
+        </div>
+      `,
+      s7_comparison: `
+        <div class="app-screen-mockup">
+          <div class="app-header"><div style="font-weight:700;">Guest vs Logged In Feature Comparison</div></div>
+          <div class="app-body">
+            <table class="comp-table" style="font-size:0.78rem;">
+              <thead>
+                <tr><th>Feature</th><th>Guest User</th><th>Logged In User</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Internal Videos</td><td class="status-check">✓</td><td class="status-check">✓</td></tr>
+                <tr><td>Private Videos</td><td class="status-cross">✗</td><td class="status-check">✓</td></tr>
+                <tr><td>Downloads</td><td class="status-cross">✗</td><td class="status-check">✓</td></tr>
+                <tr><td>PlayLists</td><td class="status-cross">✗</td><td class="status-check">✓</td></tr>
+                <tr><td>Watch History</td><td class="status-cross">✗</td><td class="status-check">✓</td></tr>
+                <tr><td>Favorites</td><td class="status-cross">✗</td><td class="status-check">✓</td></tr>
+                <tr><td>Local Files</td><td class="status-check">✓</td><td class="status-check">✓</td></tr>
+                <tr><td>Settings</td><td class="status-check">✓</td><td class="status-check">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `,
+      s8_videos_list: `
+        <div class="app-screen-mockup" style="position:relative;">
+          <div class="app-header">
+            <div style="font-weight:700;">&lt; Videos</div>
+            <div style="display:flex; gap:10px;">🔍 🎛️</div>
+          </div>
+          <div class="app-body">
+            <div style="display:flex; gap:6px;">
+              <span style="background:#00E5FF; color:#000; padding:4px 12px; border-radius:12px; font-weight:bold; font-size:0.75rem;">All</span>
+              <span style="background:#1E1E1E; padding:4px 12px; border-radius:12px; font-size:0.75rem;">Recent</span>
+              <span style="background:#1E1E1E; padding:4px 12px; border-radius:12px; font-size:0.75rem;">Largest</span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px; display:flex; gap:10px; align-items:center;">
+                <div style="width:60px; height:40px; background:#333; border-radius:4px; display:grid; place-items:center; font-size:0.7rem;">07:12</div>
+                <div>
+                  <div style="font-weight:600; font-size:0.85rem;">Excel Class #2</div>
+                  <div style="font-size:0.7rem; color:#888;">2024-07-29 • 129 MB</div>
+                </div>
+              </div>
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px; display:flex; gap:10px; align-items:center;">
+                <div style="width:60px; height:40px; background:#333; border-radius:4px; display:grid; place-items:center; font-size:0.7rem;">06:45</div>
+                <div>
+                  <div style="font-weight:600; font-size:0.85rem;">Excel Class #1</div>
+                  <div style="font-size:0.7rem; color:#888;">2024-07-16 • 96 MB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute; bottom:20px; right:20px; width:48px; height:48px; background:#00E5FF; border-radius:50%; display:grid; place-items:center; color:#000; font-weight:bold; font-size:1.2rem; box-shadow:0 4px 12px rgba(0,229,255,0.4);">▶</div>
+        </div>
+      `,
+      s9_search: `
+        <div class="app-screen-mockup">
+          <div class="app-header">
+            <input type="text" value="Search videos, folders..." style="width:100%; padding:6px 12px; background:#222; border:none; color:#FFF; border-radius:16px; font-size:0.8rem;">
+          </div>
+          <div class="app-body">
+            <div style="font-weight:700; font-size:0.85rem;">Recent Searches <span style="color:#00E5FF; float:right; font-size:0.75rem;">Clear All</span></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 14px;">
+              <span style="background:#1E1E1E; padding:4px 10px; border-radius:10px; font-size:0.75rem;">Excel class</span>
+              <span style="background:#1E1E1E; padding:4px 10px; border-radius:10px; font-size:0.75rem;">Instagram</span>
+              <span style="background:#1E1E1E; padding:4px 10px; border-radius:10px; font-size:0.75rem;">Downloads</span>
+              <span style="background:#1E1E1E; padding:4px 10px; border-radius:10px; font-size:0.75rem;">WhatsApp</span>
+            </div>
+
+            <div style="font-weight:700; font-size:0.85rem;">Browse Folders</div>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+              <div style="background:#1E1E1E; padding:8px 12px; border-radius:6px; display:flex; justify-content:space-between; font-size:0.8rem;"><span>📁 Camera</span><span style="color:#888;">21 Videos</span></div>
+              <div style="background:#1E1E1E; padding:8px 12px; border-radius:6px; display:flex; justify-content:space-between; font-size:0.8rem;"><span>📁 Downloads</span><span style="color:#888;">16 Videos</span></div>
+              <div style="background:#1E1E1E; padding:8px 12px; border-radius:6px; display:flex; justify-content:space-between; font-size:0.8rem;"><span>📁 Instagram</span><span style="color:#888;">35 Videos</span></div>
+              <div style="background:#1E1E1E; padding:8px 12px; border-radius:6px; display:flex; justify-content:space-between; font-size:0.8rem;"><span>📁 WhatsApp</span><span style="color:#888;">45 Videos</span></div>
+            </div>
+          </div>
+        </div>
+      `,
+      s10_downloads: `
+        <div class="app-screen-mockup">
+          <div class="app-header"><div style="font-weight:700;">&lt; Downloads</div></div>
+          <div class="app-body">
+            <div style="display:flex; border-bottom:1px solid #333; font-weight:700; font-size:0.85rem;">
+              <div style="flex:1; text-align:center; padding-bottom:8px; border-bottom:2px solid #00E5FF; color:#00E5FF;">Downloading</div>
+              <div style="flex:1; text-align:center; padding-bottom:8px; color:#888;">Completed</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;"><span>Movie.mp4</span><span>75%</span></div>
+                <div style="font-size:0.7rem; color:#888;">1.2 GB / 1.6 GB</div>
+                <div style="width:100%; height:4px; background:#333; border-radius:2px; margin-top:4px; overflow:hidden;"><div style="width:75%; height:100%; background:#00E5FF;"></div></div>
+              </div>
+              <div style="background:#1E1E1E; padding:8px; border-radius:8px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600;"><span>Tutorial.mp4</span><span>64%</span></div>
+                <div style="font-size:0.7rem; color:#888;">320 MB / 500 MB</div>
+                <div style="width:100%; height:4px; background:#333; border-radius:2px; margin-top:4px; overflow:hidden;"><div style="width:64%; height:100%; background:#00E5FF;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `,
+      s11_gesture: `
+        <div class="app-screen-mockup" style="background:#000;">
+          <div style="padding:12px; display:flex; justify-content:space-between; font-size:0.8rem;">
+            <span>&lt; Video Player</span><span>🔒 Lock</span>
+          </div>
+          <div style="flex:1; display:grid; place-items:center;">
+            <div style="background:rgba(0,0,0,0.7); border:1px solid #00E5FF; padding:10px 20px; border-radius:20px; color:#00E5FF; font-weight:bold; font-size:0.9rem;">
+              +10 sec (01:45 / 09:56)
+            </div>
+          </div>
+          <div style="padding:12px; display:flex; justify-content:space-between; font-size:0.8rem; color:#AAA;">
+            <span>☀️ Brightness 80%</span><span>🔊 Volume 90%</span>
+          </div>
+        </div>
+      `,
+      s12_profile: `
+        <div class="app-screen-mockup">
+          <div style="background:linear-gradient(135deg, #7C3AED, #4F46E5); padding:20px; text-align:center;">
+            <div style="width:56px; height:56px; background:#FFF; color:#000; border-radius:50%; display:grid; place-items:center; margin:0 auto; font-weight:bold; font-size:1.3rem;">KB</div>
+            <div style="font-weight:800; font-size:1.1rem; margin-top:6px;">Khadeer Baba</div>
+            <div style="background:rgba(255,255,255,0.2); display:inline-block; padding:2px 10px; border-radius:10px; font-size:0.72rem; margin-top:4px;">👑 Premium</div>
+          </div>
+          <div class="app-body">
+            <div style="background:#1E1E1E; padding:10px; border-radius:8px; font-size:0.78rem;">
+              Storage Used: 100 GB / 128 GB (82%)
+              <div style="width:100%; height:4px; background:#333; border-radius:2px; margin-top:4px; overflow:hidden;"><div style="width:82%; height:100%; background:#00E5FF;"></div></div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:0.85rem; margin-top:6px;">
+              <div style="background:#1E1E1E; padding:10px; border-radius:6px;">⚙️ Settings</div>
+              <div style="background:#1E1E1E; padding:10px; border-radius:6px;">📥 Downloads</div>
+              <div style="background:#1E1E1E; padding:10px; border-radius:6px;">🎵 Video Playlists</div>
+              <div style="background:#1E1E1E; padding:10px; border-radius:6px;">🔒 Private Folder</div>
+              <div style="background:#1E1E1E; padding:10px; border-radius:6px;">☁️ Cloud Drive</div>
+              <div style="background:#1E1E1E; padding:10px; border-radius:6px;">ℹ️ About MX Player</div>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    container.innerHTML = screens[screenId] || screens['s1_home'];
+  }
+
+  updateSlideView();
+</script>
+</body>
+</html>
